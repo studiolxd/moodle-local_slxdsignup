@@ -27,4 +27,7 @@ defined('MOODLE_INTERNAL') || die();
 $string['hiddenfields'] = 'Campos estándar a ocultar en el registro';
 $string['hiddenfields_desc'] = 'Campos estándar del formulario de registro (Crear cuenta) que no se muestran. Solo se pueden ocultar campos opcionales; el usuario nuevo recibe para ellos el valor por defecto del sitio (Ciudad por defecto y País por defecto, en Ajustes de ubicación). Sin ninguno elegido, el formulario no cambia.';
 $string['pluginname'] = 'Formulario de registro';
-$string['privacy:metadata'] = 'El plugin Formulario de registro no guarda datos personales: solo quita campos del formulario de registro.';
+$string['privacy:metadata'] = 'El plugin Formulario de registro no guarda datos personales: solo quita campos del formulario de registro y muestra un aviso de protección de datos.';
+$string['privacynotice'] = 'Información básica sobre protección de datos';
+$string['privacynotice_desc'] = 'Texto que se muestra en el formulario de registro, después de los campos y antes de los botones, con el encabezado «Información básica sobre protección de datos»: la primera capa de la información sobre el tratamiento de los datos personales (responsable, finalidad, legitimación, destinatarios, derechos y un enlace a la política de privacidad completa). Es informativo, no una casilla. Vacío, no se muestra nada.';
+$string['privacynotice_heading'] = 'Información básica sobre protección de datos';

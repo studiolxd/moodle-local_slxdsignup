@@ -22,15 +22,19 @@
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+use local_slxdsignup\output\privacy_notice;
 use local_slxdsignup\signup_fields;
 
 /**
- * Removes from the sign-up form the standard fields chosen in the settings of the plugin.
+ * Removes from the sign-up form the standard fields chosen in the settings of the plugin and adds the basic data
+ * protection information, if any.
  *
- * Called by core_login_extend_signup_form() once the standard fields and the custom profile fields have been added.
+ * Called by core_login_extend_signup_form() once the standard fields and the custom profile fields have been added
+ * (and before the site policy agreement and the buttons).
  *
  * @param MoodleQuickForm $mform Sign-up form.
  */
 function local_slxdsignup_extend_signup_form($mform): void {
     signup_fields::remove_hidden_fields($mform);
+    privacy_notice::add_to_form($mform);
 }

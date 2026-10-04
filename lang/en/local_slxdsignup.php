@@ -27,4 +27,7 @@ defined('MOODLE_INTERNAL') || die();
 $string['hiddenfields'] = 'Standard fields to hide in the sign-up form';
 $string['hiddenfields_desc'] = 'Standard fields of the sign-up form (Create new account) that are not shown. Only optional fields can be hidden; a new user gets the default of the site for them (Default city and Default country, in Location settings). With nothing selected, the form is not changed.';
 $string['pluginname'] = 'Sign-up form';
-$string['privacy:metadata'] = 'The Sign-up form plugin does not store any personal data: it only removes fields from the sign-up form.';
+$string['privacy:metadata'] = 'The Sign-up form plugin does not store any personal data: it only removes fields from the sign-up form and shows a data protection notice.';
+$string['privacynotice'] = 'Basic data protection information';
+$string['privacynotice_desc'] = 'Text shown in the sign-up form, after the fields and before the buttons, under the heading "Basic data protection information": the first layer of the information about the processing of personal data (controller, purpose, legal basis, recipients, rights and a link to the full privacy policy). It is informative, not a checkbox. Leave it empty to show nothing.';
+$string['privacynotice_heading'] = 'Basic data protection information';

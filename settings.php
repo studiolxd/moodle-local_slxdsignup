@@ -34,6 +34,12 @@ if ($hassiteconfig) {
             [],
             \local_slxdsignup\signup_fields::get_options()
         ));
+        $settings->add(new admin_setting_confightmleditor(
+            'local_slxdsignup/privacynotice',
+            get_string('privacynotice', 'local_slxdsignup'),
+            get_string('privacynotice_desc', 'local_slxdsignup'),
+            ''
+        ));
     }
     $ADMIN->add('localplugins', $settings);
 }

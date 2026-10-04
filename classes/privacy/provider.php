@@ -17,7 +17,8 @@
 namespace local_slxdsignup\privacy;
 
 /**
- * Privacy provider for local_slxdsignup: the plugin stores no personal data, it only removes fields of a form.
+ * Privacy provider for local_slxdsignup: the plugin stores no personal data, it only removes fields of a form and shows
+ * a notice (a site setting).
  *
  * @package    local_slxdsignup
  * @copyright  2026 Studio LXD
