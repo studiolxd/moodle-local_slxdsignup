@@ -79,6 +79,8 @@ final class privacy_notice_test extends \advanced_testcase {
      */
     public function test_core_signup_form(): void {
         $this->resetAfterTest();
+        // Core's sign-up form needs the self-registration plugin (it is only reachable with sign-up enabled).
+        set_config('registerauth', 'email');
         set_config('privacynotice', '<p>Notice</p>', 'local_slxdsignup');
 
         $mform = $this->get_core_signup_form();
