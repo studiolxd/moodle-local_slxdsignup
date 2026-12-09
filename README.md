@@ -7,13 +7,13 @@ organización).
 
 ## Requisitos
 
-- Moodle 5.3 o superior (`requires = 2026100200`, `supported = [503, 503]`) y PHP 8.3 o superior.
+- Moodle 4.5 a 5.3 (`requires = 2024100700`, `supported = [405, 503]`) y PHP 8.1 o superior (el mínimo que exija la versión de Moodle).
 - Sin dependencias de otros plugins.
 - Versión 0.2.0, madurez ALPHA.
 
 ## Instalación
 
-1. Copiar la carpeta en `public/local/slxdsignup`.
+1. Copiar la carpeta en `local/slxdsignup` (en Moodle 5.1 o superior, `public/local/slxdsignup`).
 2. Ejecutar la actualización: *Administración del sitio > Notificaciones*, o `php admin/cli/upgrade.php`.
 
 ## Configuración
@@ -70,7 +70,7 @@ sitio.
   opciones del ajuste y el formulario de registro real del núcleo), `tests/output/privacy_notice_test.php` (ajuste
   vacío, plantilla con encabezado y texto limpiado, posición antes de los botones en el formulario del núcleo) y
   `tests/privacy/provider_test.php`.
-- CI: `.github/workflows/ci.yml` (moodle-plugin-ci 4; `main` × PHP 8.3/8.4 × MariaDB/PostgreSQL 17).
+- CI: `.github/workflows/ci.yml` (moodle-plugin-ci 4; Moodle 4.5, 5.1, 5.2 y 5.3 (PHP 8.1 a 8.4, PostgreSQL 17 y MariaDB 11.4)).
 
 ## Licencia
 
