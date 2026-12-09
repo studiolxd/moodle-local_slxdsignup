@@ -25,6 +25,8 @@ global $CFG;
 require_once($CFG->libdir . '/formslib.php');
 require_once($CFG->dirroot . '/local/slxdsignup/lib.php');
 
+#[CoversClass(signup_fields::class)]
+#[CoversFunction('local_slxdsignup_extend_signup_form')]
 /**
  * Tests for the hidden fields of the sign-up form.
  *
@@ -34,8 +36,6 @@ require_once($CFG->dirroot . '/local/slxdsignup/lib.php');
  * @covers     \local_slxdsignup\signup_fields
  * @covers     ::local_slxdsignup_extend_signup_form
  */
-#[CoversClass(signup_fields::class)]
-#[CoversFunction('local_slxdsignup_extend_signup_form')]
 final class signup_fields_test extends \advanced_testcase {
     /**
      * Returns a form with the city and country fields, as the sign-up form adds them.

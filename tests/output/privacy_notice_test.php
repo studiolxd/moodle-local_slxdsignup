@@ -24,6 +24,7 @@ global $CFG;
 require_once($CFG->libdir . '/formslib.php');
 require_once($CFG->dirroot . '/login/signup_form.php');
 
+#[CoversClass(privacy_notice::class)]
 /**
  * Tests for the basic data protection information of the sign-up form.
  *
@@ -32,7 +33,6 @@ require_once($CFG->dirroot . '/login/signup_form.php');
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \local_slxdsignup\output\privacy_notice
  */
-#[CoversClass(privacy_notice::class)]
 final class privacy_notice_test extends \advanced_testcase {
     /**
      * Builds core's sign-up form and returns its MoodleQuickForm (protected property of moodleform).
