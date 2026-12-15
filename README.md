@@ -3,15 +3,16 @@
 Español: [README.es.md](README.es.md)
 
 Moodle local plugin that lets you **remove optional standard fields from the sign-up form** (*Create new account*,
-`login/signup.php`) and **show the basic data protection information** (the "first layer" of GDPR article 13) before
-the buttons, without changing the core. Developed by Studio LXD; it is generic (no texts or data of any organisation).
+`login/signup.php`), **show the basic data protection information** (the "first layer" of GDPR article 13) before
+the buttons and **simplify the form** (email address as the username, email address once, names first, password policy
+under the password, no Cancel), without changing the core. Developed by Studio LXD; it is generic (no texts or data of any organisation).
 
 ## Requirements
 
 - Moodle 4.5 to 5.3 (`requires = 2024100700`, `supported = [405, 503]`) and PHP 8.1 or later (the minimum required by
   the Moodle version).
 - No dependencies on other plugins.
-- Version 0.3.0, maturity ALPHA.
+- Version 0.4.0, maturity ALPHA.
 
 ## Installation
 
@@ -25,6 +26,11 @@ the buttons, without changing the core. Developed by Studio LXD; it is generic (
 | Setting | Name | Default | What it does |
 |---|---|---|---|
 | Standard fields to hide in the sign-up form | `local_slxdsignup/hiddenfields` | None | Multiple selection of the fields that are not shown in the sign-up form: **City/town** (`city`) and **Country** (`country`). Stored as a comma-separated list (`city,country`). |
+| Names first | `local_slxdsignup/namesfirst` | No | The name fields (first name and last name, in core's order) are the first ones of the form. |
+| Email address as the username | `local_slxdsignup/emailasusername` | No | Without the *Username* field: the new account's is its email address, in lower case. Users log in with their email address. A username is not changed when its email address is. |
+| Ask for the email address once | `local_slxdsignup/emailonce` | No | Without the *Email (again)* field. |
+| Password policy under the password | `local_slxdsignup/passwordpolicyafter` | No | The text of the password policy goes under the *Password* field, which points to it with `aria-describedby`, instead of above it. |
+| Without the Cancel button | `local_slxdsignup/hidecancel` | No | The form only has the button to create the account. |
 | Basic data protection information | `local_slxdsignup/privacynotice` | Empty | Formatted text (HTML editor) shown in the sign-up form before the buttons. When empty, nothing is shown. |
 
 Only **optional** fields are offered: the username, the password, the e-mail address (and its confirmation) and the
@@ -61,6 +67,20 @@ renderable/templatable) as the `static` element `local_slxdsignup_privacynotice`
 the fields and just before the buttons; if the site uses the core site policy (`sitepolicy`), its acceptance checkbox
 is added by the core after the callback, so in that case it goes between the notice and the buttons.
 
+The simplifying options (`\local_slxdsignup\signup_options`), in that same callback:
+
+- **Email address as the username** and **email address once**: core still reads `username` and `email2` when it
+  validates the form (`signup_validate_data()`) and creates the account, so their fields are replaced by one that is not
+  drawn (`\local_slxdsignup\form\copy_element`) and whose value is always the submitted email address (the username,
+  lower-cased); whatever is posted under their names is ignored. The username's errors, a field no longer seen, are told
+  on the email address (callback `local_slxdsignup_validate_extend_signup_form()`): it is taken, with core's text for a
+  taken email address, or it has characters a username cannot have (`+`, for example, unless the site allows *extended
+  characters in usernames*, `extendedusernamechars`).
+- **Names first** and **policy under the password**: they move the fields (`removeElement` keeping their rules, and
+  `insertElementBefore`).
+- **Without Cancel**: the callback cannot remove the button, as core adds the buttons after calling it; it adds the class
+  `local-slxdsignup-nocancel` to the page, with which `styles.css` hides it.
+
 ## Privacy
 
 It stores no personal data (`null_provider`): it only removes fields from a form and shows a text that is a site
@@ -68,7 +88,9 @@ setting.
 
 ## Tests
 
-- PHPUnit: `tests/signup_fields_test.php` (no changes by default, removed fields, unsupported values ignored, setting
+- PHPUnit: `tests/signup_options_test.php` (core's form unchanged by default, names first, policy under the password,
+  email address as the username and once with a mocked submission, the no-Cancel class, validation),
+  `tests/signup_fields_test.php` (no changes by default, removed fields, unsupported values ignored, setting
   options and the real core sign-up form), `tests/output/privacy_notice_test.php` (empty setting, template with heading
   and cleaned text, position before the buttons in the core form) and `tests/privacy/provider_test.php`.
 - CI: `.github/workflows/ci.yml` (moodle-plugin-ci 4; Moodle 4.5, 5.1, 5.2 and 5.3 (PHP 8.1 to 8.4, PostgreSQL 17 and

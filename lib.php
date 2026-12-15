@@ -23,11 +23,12 @@
  */
 
 use local_slxdsignup\output\privacy_notice;
+use local_slxdsignup\signup_options;
 use local_slxdsignup\signup_fields;
 
 /**
- * Removes from the sign-up form the standard fields chosen in the settings of the plugin and adds the basic data
- * protection information, if any.
+ * Removes from the sign-up form the standard fields chosen in the settings of the plugin, applies its other settings
+ * (signup_options) and adds the basic data protection information, if any.
  *
  * Called by core_login_extend_signup_form() once the standard fields and the custom profile fields have been added
  * (and before the site policy agreement and the buttons).
@@ -36,5 +37,18 @@ use local_slxdsignup\signup_fields;
  */
 function local_slxdsignup_extend_signup_form($mform): void {
     signup_fields::remove_hidden_fields($mform);
+    signup_options::apply($mform);
     privacy_notice::add_to_form($mform);
+}
+
+/**
+ * Errors of the sign-up form that the settings of the plugin bring (the email address as the username).
+ *
+ * Called by core_login_validate_extend_signup_form(), before core's own checks: an error here is the one shown.
+ *
+ * @param array $data Submitted data of the sign-up form.
+ * @return string[] Errors, by field.
+ */
+function local_slxdsignup_validate_extend_signup_form($data): array {
+    return signup_options::validate((array) $data);
 }

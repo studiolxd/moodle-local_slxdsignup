@@ -1,0 +1,4 @@
+/* Sign-up form without the Cancel button (setting "hidecancel"): signup_options::NOCANCEL_CLASS on the page. */
+.local-slxdsignup-nocancel .mform #id_cancel {
+    display: none;
+}

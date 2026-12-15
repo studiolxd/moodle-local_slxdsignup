@@ -24,8 +24,19 @@
 
 defined('MOODLE_INTERNAL') || die();
 
+$string['emailasusername'] = 'Correo como nombre de usuario';
+$string['emailasusername_desc'] = 'El formulario no tiene el campo Nombre de usuario: el nombre de usuario de la cuenta nueva es su correo, en minúsculas. Se entra con el correo. El nombre de usuario no cambia si después cambia el correo.';
+$string['emailasusername_invalid'] = 'Este correo tiene caracteres que no puede tener un nombre de usuario.';
+$string['emailonce'] = 'Pedir el correo una sola vez';
+$string['emailonce_desc'] = 'Sin el campo «Correo (de nuevo)».';
 $string['hiddenfields'] = 'Campos estándar a ocultar en el registro';
 $string['hiddenfields_desc'] = 'Campos estándar del formulario de registro (Crear cuenta) que no se muestran. Solo se pueden ocultar campos opcionales; el usuario nuevo recibe para ellos el valor por defecto del sitio (Ciudad por defecto y País por defecto, en Ajustes de ubicación). Sin ninguno elegido, el formulario no cambia.';
+$string['hidecancel'] = 'Sin el botón Cancelar';
+$string['hidecancel_desc'] = 'El formulario solo tiene el botón para crear la cuenta.';
+$string['namesfirst'] = 'Nombres primero';
+$string['namesfirst_desc'] = 'Los campos del nombre (nombre y apellidos) son los primeros del formulario.';
+$string['passwordpolicyafter'] = 'Política de contraseñas bajo la contraseña';
+$string['passwordpolicyafter_desc'] = 'El texto de la política de contraseñas va debajo del campo Contraseña, al que describe, en vez de encima.';
 $string['pluginname'] = 'Formulario de registro';
 $string['privacy:metadata'] = 'El plugin Formulario de registro no guarda datos personales: solo quita campos del formulario de registro y muestra un aviso de protección de datos.';
 $string['privacynotice'] = 'Información básica sobre protección de datos';
