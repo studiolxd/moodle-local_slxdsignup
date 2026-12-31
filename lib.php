@@ -25,10 +25,12 @@
 use local_slxdsignup\output\privacy_notice;
 use local_slxdsignup\signup_options;
 use local_slxdsignup\signup_fields;
+use local_slxdsignup\signup_terms;
 
 /**
  * Removes from the sign-up form the standard fields chosen in the settings of the plugin, applies its other settings
- * (signup_options) and adds the basic data protection information, if any.
+ * (signup_options) and adds the checkbox of the terms and conditions and the basic data protection information, if
+ * any.
  *
  * Called by core_login_extend_signup_form() once the standard fields and the custom profile fields have been added
  * (and before the site policy agreement and the buttons).
@@ -38,6 +40,7 @@ use local_slxdsignup\signup_fields;
 function local_slxdsignup_extend_signup_form($mform): void {
     signup_fields::remove_hidden_fields($mform);
     signup_options::apply($mform);
+    signup_terms::add_to_form($mform);
     privacy_notice::add_to_form($mform);
 }
 

@@ -12,7 +12,7 @@ organización).
 
 - Moodle 4.5 a 5.3 (`requires = 2024100700`, `supported = [405, 503]`) y PHP 8.1 o superior (el mínimo que exija la versión de Moodle).
 - Sin dependencias de otros plugins.
-- Versión 0.4.0, madurez ALPHA.
+- Versión 0.5.0, madurez ALPHA.
 
 ## Instalación
 
@@ -31,6 +31,7 @@ organización).
 | Pedir el correo una sola vez | `local_slxdsignup/emailonce` | No | Sin el campo *Correo (de nuevo)*. |
 | Política de contraseñas bajo la contraseña | `local_slxdsignup/passwordpolicyafter` | No | El texto de la política de contraseñas va debajo del campo *Contraseña*, que lo enlaza con `aria-describedby`, en vez de encima. |
 | Sin el botón Cancelar | `local_slxdsignup/hidecancel` | No | El formulario solo tiene el botón para crear la cuenta. |
+| Términos y condiciones | `local_slxdsignup/termsurl` | Vacío | Dirección de los términos: el formulario tiene una casilla obligatoria, sin marcar, «Acepto los Términos y condiciones», que enlaza a ellos. Solo afecta a las cuentas nuevas (la política del sitio del núcleo se la pide también a quien ya tiene cuenta). Vacío, no hay casilla. |
 | Información básica sobre protección de datos | `local_slxdsignup/privacynotice` | Vacío | Texto con formato (editor HTML) que se muestra en el formulario de registro antes de los botones. Vacío, no se muestra nada. |
 
 Solo se ofrecen campos **opcionales**: el nombre de usuario, la contraseña, el correo (y su confirmación) y los campos de

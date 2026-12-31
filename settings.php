@@ -42,6 +42,14 @@ if ($hassiteconfig) {
                 0
             ));
         }
+        $settings->add(new admin_setting_configtext(
+            'local_slxdsignup/termsurl',
+            get_string('termsurl', 'local_slxdsignup'),
+            get_string('termsurl_desc', 'local_slxdsignup'),
+            '',
+            PARAM_URL,
+            60
+        ));
         $settings->add(new admin_setting_confightmleditor(
             'local_slxdsignup/privacynotice',
             get_string('privacynotice', 'local_slxdsignup'),

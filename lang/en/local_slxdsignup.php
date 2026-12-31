@@ -42,3 +42,7 @@ $string['privacy:metadata'] = 'The Sign-up form plugin does not store any person
 $string['privacynotice'] = 'Basic data protection information';
 $string['privacynotice_desc'] = 'Text shown in the sign-up form, after the fields and before the buttons, under the heading "Basic data protection information": the first layer of the information about the processing of personal data (controller, purpose, legal basis, recipients, rights and a link to the full privacy policy). It is informative, not a checkbox. Leave it empty to show nothing.';
 $string['privacynotice_heading'] = 'Basic data protection information';
+$string['terms_accept'] = 'I accept the <a href="{$a}" target="_blank">Terms and conditions</a>';
+$string['terms_missing'] = 'Accept the Terms and conditions to create your account.';
+$string['termsurl'] = 'Terms and conditions';
+$string['termsurl_desc'] = 'Address of the terms that whoever creates an account has to accept: the form has a required checkbox that links to them. Users who already have an account are not asked for anything. Leave it empty for no checkbox.';

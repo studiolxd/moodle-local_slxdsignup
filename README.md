@@ -12,7 +12,7 @@ under the password, no Cancel), without changing the core. Developed by Studio L
 - Moodle 4.5 to 5.3 (`requires = 2024100700`, `supported = [405, 503]`) and PHP 8.1 or later (the minimum required by
   the Moodle version).
 - No dependencies on other plugins.
-- Version 0.4.0, maturity ALPHA.
+- Version 0.5.0, maturity ALPHA.
 
 ## Installation
 
@@ -31,6 +31,7 @@ under the password, no Cancel), without changing the core. Developed by Studio L
 | Ask for the email address once | `local_slxdsignup/emailonce` | No | Without the *Email (again)* field. |
 | Password policy under the password | `local_slxdsignup/passwordpolicyafter` | No | The text of the password policy goes under the *Password* field, which points to it with `aria-describedby`, instead of above it. |
 | Without the Cancel button | `local_slxdsignup/hidecancel` | No | The form only has the button to create the account. |
+| Terms and conditions | `local_slxdsignup/termsurl` | Empty | Address of the terms: the form has a required checkbox, not ticked, "I accept the Terms and conditions", that links to them. It only concerns new accounts (core's site policy also asks users who already have one). When empty, there is no checkbox. |
 | Basic data protection information | `local_slxdsignup/privacynotice` | Empty | Formatted text (HTML editor) shown in the sign-up form before the buttons. When empty, nothing is shown. |
 
 Only **optional** fields are offered: the username, the password, the e-mail address (and its confirmation) and the
